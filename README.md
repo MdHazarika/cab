@@ -1,70 +1,246 @@
-# Getting Started with Create React App
+# CABevo Ride - Real-Time Cab Booking Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack real-time cab booking platform with four separate panels: Customer, Driver, Managing Team, and Admin.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### Customer Panel
+- User registration and login with JWT authentication
+- Real-time ride booking with vehicle selection (Bike, Auto, Mini, Sedan, SUV)
+- Live ride tracking with driver location updates
+- Ride history and rebooking
+- Profile management with saved addresses
+- Wallet system and support tickets
 
-### `npm start`
+### Driver Panel
+- Driver registration with document verification
+- Go online/offline toggle
+- Real-time ride request acceptance/rejection
+- Earnings dashboard (daily, weekly, monthly)
+- Ride history and wallet management
+- Minimum balance requirement (₹150) for receiving rides
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Managing Team Panel
+- Live active rides monitoring
+- Recent rides overview
+- Driver performance analytics
+- Driver approval workflow
+- Support ticket management
+- Dashboard statistics
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Admin Panel
+- User and driver management
+- Driver verification
+- Ride monitoring with filters
+- Pricing settings management
+- Coupon creation and management
+- Support ticket handling
+- Dashboard analytics and reports
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Frontend
+- React 19
+- React Router DOM
+- Socket.io Client
+- Axios
+- Context API for state management
 
-### `npm run build`
+### Backend
+- Node.js with Express
+- Socket.io for real-time features
+- JWT Authentication
+- PostgreSQL database
+- Multer for file uploads
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Node.js (v14 or higher)
+- PostgreSQL (v12 or higher)
+- npm or yarn
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Installation
 
-### `npm run eject`
+### 1. Clone the repository
+```bash
+git clone <repository-url>
+cd cabevo_main
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 2. Install frontend dependencies
+```bash
+npm install
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 3. Install backend dependencies
+```bash
+cd server
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 4. Set up PostgreSQL database
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create a database named `cabevo`:
+```sql
+CREATE DATABASE cabevo;
+```
 
-## Learn More
+### 5. Configure environment variables
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Create a `.env` file in the `server` directory:
+```env
+PORT=5000
+NODE_ENV=development
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Database
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=cabevo
+DB_USER=postgres
+DB_PASSWORD=your_password
 
-### Code Splitting
+# JWT Secret
+JWT_SECRET=cabevo_secret_key_change_in_production
+JWT_EXPIRE=7d
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# Google Maps API (optional)
+GOOGLE_MAPS_API_KEY=your_google_maps_api_key
 
-### Analyzing the Bundle Size
+# Server URL
+CLIENT_URL=http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Running the Application
 
-### Making a Progressive Web App
+### Start the backend server
+```bash
+cd server
+node index.js
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The backend will run on `http://localhost:5000`
 
-### Advanced Configuration
+### Start the frontend (in a new terminal)
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The frontend will run on `http://localhost:3000`
 
-### Deployment
+## Default Admin Account
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Email: `admin@cabevo.com`
+- Password: `admin123`
 
-### `npm run build` fails to minify
+## API Endpoints
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Authentication
+- `POST /api/auth/signup` - User registration
+- `POST /api/auth/login` - User login
+- `GET /api/auth/profile` - Get user profile
+- `PUT /api/auth/profile` - Update profile
+- `PUT /api/auth/change-password` - Change password
+
+### Customer
+- `POST /api/customer/ride` - Book a ride
+- `GET /api/customer/rides` - Get ride history
+- `GET /api/customer/active-ride` - Get active ride
+- `POST /api/customer/cancel-ride` - Cancel ride
+- `POST /api/customer/rate-ride` - Rate completed ride
+- `POST /api/customer/save-address` - Save address
+- `GET /api/customer/saved-addresses` - Get saved addresses
+- `DELETE /api/customer/saved-addresses/:id` - Delete saved address
+- `GET /api/customer/wallet` - Get wallet balance
+- `POST /api/customer/wallet/add` - Add money to wallet
+- `POST /api/customer/support-ticket` - Create support ticket
+- `GET /api/customer/support-tickets` - Get support tickets
+
+### Driver
+- `POST /api/driver/signup` - Driver registration
+- `GET /api/driver/profile` - Get driver profile
+- `PUT /api/driver/location` - Update location
+- `PUT /api/driver/online` - Go online
+- `PUT /api/driver/offline` - Go offline
+- `POST /api/driver/accept-ride` - Accept ride
+- `POST /api/driver/reject-ride` - Reject ride
+- `POST /api/driver/start-ride` - Start ride
+- `POST /api/driver/complete-ride` - Complete ride
+- `GET /api/driver/active-ride` - Get active ride
+- `GET /api/driver/rides` - Get ride history
+- `GET /api/driver/earnings` - Get earnings
+- `GET /api/driver/wallet` - Get wallet balance
+
+### Admin
+- `GET /api/admin/users` - Get all users
+- `GET /api/admin/drivers` - Get all drivers
+- `PUT /api/admin/drivers/:driver_id/approve` - Approve driver
+- `PUT /api/admin/drivers/:driver_id/reject` - Reject driver
+- `GET /api/admin/rides` - Get all rides
+- `GET /api/admin/pricing` - Get pricing settings
+- `PUT /api/admin/pricing` - Update pricing
+- `POST /api/admin/coupons` - Create coupon
+- `GET /api/admin/coupons` - Get all coupons
+- `PUT /api/admin/coupons/:coupon_id` - Update coupon
+- `GET /api/admin/dashboard-stats` - Get dashboard stats
+- `GET /api/admin/support-tickets` - Get support tickets
+- `PUT /api/admin/support-tickets/:ticket_id/respond` - Respond to ticket
+
+### Managing Team
+- `GET /api/managing-team/active-rides` - Get active rides
+- `GET /api/managing-team/recent-rides` - Get recent rides
+- `GET /api/managing-team/driver-performance` - Get driver performance
+- `GET /api/managing-team/pending-approvals` - Get pending approvals
+- `PUT /api/managing-team/drivers/:driver_id/approve` - Approve driver
+- `GET /api/managing-team/support-tickets` - Get support tickets
+- `PUT /api/managing-team/support-tickets/:ticket_id/respond` - Respond to ticket
+- `GET /api/managing-team/dashboard-stats` - Get dashboard stats
+
+## Socket.io Events
+
+### Client to Server
+- `join` - Join socket room with userId and role
+- `driver_location_update` - Update driver location
+- `find_driver` - Find nearby drivers for a ride
+- `ride_response` - Accept/reject ride request
+- `ride_status_update` - Update ride status
+- `send_message` - Send message to user/driver
+
+### Server to Client
+- `ride_request` - New ride request for driver
+- `ride_accepted` - Ride accepted notification
+- `driver_search_status` - Driver search status update
+- `ride_status` - Ride status update
+- `driver_location` - Driver location update
+- `new_message` - New message notification
+
+## Database Schema
+
+### Tables
+- `users` - User accounts
+- `drivers` - Driver profiles and verification
+- `saved_addresses` - User saved addresses
+- `rides` - Ride bookings
+- `wallets` - User and driver wallets
+- `payments` - Payment records
+- `reviews` - Ride reviews
+- `support_tickets` - Support tickets
+- `coupons` - Promo codes
+- `pricing_settings` - Vehicle pricing
+
+## Driver Matching Algorithm
+
+The system searches for available drivers in expanding radius:
+1. First search: 3 km radius
+2. If no driver found: 6 km radius
+3. If still no driver found: 9 km radius
+
+Drivers are selected based on:
+- Online status
+- Verification status
+- Vehicle type match
+- Distance from pickup location
+- Proximity to completing current ride
+
+## License
+
+ISC
